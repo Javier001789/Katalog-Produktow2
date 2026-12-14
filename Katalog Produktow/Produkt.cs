@@ -17,9 +17,10 @@ namespace KatalogProduktow
 
         public string Kategoria { get; set; } = "";
 
-        public override string ToString() // tak produkt wyświetli się na liście (dopóki nie zrobimy szablonu)
+        /*public override string ToString() // tak produkt wyświetli się na liście (dopóki nie zrobimy szablonu)
         {
-            return $"{Nazwa} ({Kategoria}): {Cena:F2} zł, ilość: {Ilosc}";
+            return $"{Nazwa} ({Kategoria}): {Cena:F2} zł, ilość: {Ilosc}";  /* DataTemplate zastępuje domyślne wyświetlanie przez ToString() 
         }
+        */
     }
 }

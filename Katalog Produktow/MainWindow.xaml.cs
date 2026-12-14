@@ -7,13 +7,13 @@ namespace KatalogProduktow
 {
     public partial class MainWindow : Window
     {
-        ObservableCollection<Produkt> produkty = new ObservableCollection<Produkt>(); // kolekcja jako POLE klasy - korzystają z niej konstruktor i wszystkie zdarzenia
+        public ObservableCollection<Produkt> produkty { get; set; } = new ObservableCollection<Produkt>(); // kolekcja jako POLE klasy - korzystają z niej konstruktor i wszystkie zdarzenia
 
         public MainWindow()
         {
             InitializeComponent();
 
-            KategorieComboBox.ItemsSource = new string[]
+            KategorieComboBox.ItemsSource = new string[] 
            {
                 "Elektronika",
                 "Odzież",
@@ -22,12 +22,12 @@ namespace KatalogProduktow
            };
 
             KategorieComboBox.SelectedIndex = 0;
-
-            produkty.Add(new Produkt { Nazwa = "Laptop", Cena = 3500, Ilosc = 5, Kategoria = "Elektronika" });
+                                                                                                               // DataContext określa źródło danych, z którego kontrolki pobierają informacje
+            produkty.Add(new Produkt { Nazwa = "Laptop", Cena = 3500, Ilosc = 5, Kategoria = "Elektronika" }); DataContext = this;
 
             produkty.Add(new Produkt { Nazwa = "Koszula", Cena = 120, Ilosc = 10, Kategoria = "Odzież" });
 
-            ListaProduktow.ItemsSource = produkty;   // skąd lista bierze elementy
+            
 
         }
 
