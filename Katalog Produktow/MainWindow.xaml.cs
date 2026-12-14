@@ -28,13 +28,16 @@ namespace KatalogProduktow
 
             produkty.Add(new Produkt { Nazwa = "Koszula", Cena = 120, Ilosc = 10, Kategoria = "Odzież" });
 
-            
+            produkty.Add(new Produkt { Nazwa = "Monitor", Cena = 100, Ilosc = 2, Kategoria = "Elektronika" });
+
+
+
 
         }
 
         private void Oblicz(object sender, RoutedEventArgs e)
         {
-            if (!double.TryParse(CenaTextBox.Text, out double cena) || cena < 0) // || cena < 0 - TryParse przepuści -5, więc ujemne trzeba odrzucić osobno
+            if (!double.TryParse(CenaTextBox.Text, out double cena) || cena < 0) // || cena < 0 - Sprawdza zeby cena była prawidłowa i nie była ujemna
             {
                 WynikTextBlock.Text = "Niepoprawna wartość ceny";
                 return;
@@ -55,7 +58,7 @@ namespace KatalogProduktow
                 wartoscZamowienia *= 0.9;
             }
 
-            WynikTextBlock.Text = $"{NazwaTextBox.Text} ({kategoria}): {wartoscZamowienia:F2} zł"; // F2 = dwa miejsca po przecinku
+            WynikTextBlock.Text = $"{NazwaTextBox.Text} ({kategoria}): {wartoscZamowienia:F2} zł"; 
         }
 
 
@@ -84,7 +87,7 @@ namespace KatalogProduktow
         {
             if (ListaProduktow.SelectedItem is not Produkt p) return;
 
-            if (!double.TryParse(CenaTextBox.Text, out double cena) || cena < 0) // sprawdza poprawność wpisanej ceny ?????????????
+            if (!double.TryParse(CenaTextBox.Text, out double cena) || cena < 0)  // || cena < 0 - Sprawdza zeby cena była prawidłowa i nie była ujemna
             {
                 WynikTextBlock.Text = "Niepoprawna wartość ceny";
                 return;

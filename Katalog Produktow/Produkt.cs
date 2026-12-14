@@ -41,7 +41,7 @@ namespace KatalogProduktow
         }
 
         public string Kategoria { get; set; } = "";
-        public event PropertyChangedEventHandler? PropertyChanged;
+        public event PropertyChangedEventHandler? PropertyChanged; //to zdarzenie które informuje WPF o zmianie właściwości obiektu Produkt. Dzięki temu interfejs aktualizuje wyświetlane dane
 
         private void Zmiana(string nazwaWlasciwosci) // metoda wysyłająca powiadomienie o zmianie właściwości
         {
