@@ -79,12 +79,24 @@
                   Grid.Column="1"
                   Margin="0,5,0,10"/>
 
-        <Button x:Name="ObliczButton"
-                Grid.Row="5"
-                Grid.Column="0"
-                Grid.ColumnSpan="2"
-                Content="Oblicz wartość"
-                Click="Oblicz"/>
+        <StackPanel Grid.Row="5"
+            Grid.Column="0"
+            Grid.ColumnSpan="2"
+            Orientation="Horizontal">
+
+            <Button x:Name="ObliczButton"
+            Content="Oblicz wartość"
+            Click="Oblicz"
+            Width="200"/>
+
+            <Button x:Name="ZapiszButton"
+            Content="Zapisz"
+            Click="Zapisz"
+            Margin="10,0,0,0"
+            Width="200"/>
+
+        </StackPanel>
+        
 
         <TextBlock x:Name="WynikTextBlock"
                    Grid.Row="6"
@@ -97,14 +109,15 @@
         Content="Dodaj produkt" Click="DodajProdukt"/>
 
 
-
+        <!-- ItemsSource: Znajdź właściwość produkty w DataContext -->
         <ListBox x:Name="ListaProduktow"
          Grid.Row="8"
          Grid.Column="0"
          Grid.ColumnSpan="2"
          Margin="0,12,0,12"
-        ItemsSource="{Binding produkty}"> <!--Znajdź właściwość produkty w DataContext -->
-            
+        ItemsSource="{Binding produkty}"                 
+        SelectionChanged="PokazZaznaczony">
+
             <!-- Item  Odpowiada za to jak będzie wyglądać każdy produkt na liście -->
             <ListBox.ItemTemplate>
               

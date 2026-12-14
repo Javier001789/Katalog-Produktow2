@@ -1,6 +1,7 @@
 ﻿
 using System.Collections.ObjectModel;
 using System.Windows;
+using System.Windows.Controls;
 using KatalogProduktow;
 
 namespace KatalogProduktow
@@ -57,6 +58,17 @@ namespace KatalogProduktow
             WynikTextBlock.Text = $"{NazwaTextBox.Text} ({kategoria}): {wartoscZamowienia:F2} zł"; // F2 = dwa miejsca po przecinku
         }
 
+
+        private void PokazZaznaczony(object sender, SelectionChangedEventArgs e)
+        {
+            if (ListaProduktow.SelectedItem is not Produkt p) return;
+
+            NazwaTextBox.Text = p.Nazwa;
+            CenaTextBox.Text = p.Cena.ToString("F2"); // Zamienia wartość liczbę na tekst typ. string
+            IloscTextBox.Text = p.Ilosc.ToString();
+        }
+
+
         private void DodajProdukt(object sender, RoutedEventArgs e)
         {
             string nazwa = NazwaTextBox.Text;
@@ -68,11 +80,46 @@ namespace KatalogProduktow
 
         }
 
+        private void Zapisz(object sender, RoutedEventArgs e) //obiekt zawierający informacje o zdarzeniu
+        {
+            if (ListaProduktow.SelectedItem is not Produkt p) return;
+
+            if (!double.TryParse(CenaTextBox.Text, out double cena) || cena < 0) // sprawdza poprawność wpisanej ceny ?????????????
+            {
+                WynikTextBlock.Text = "Niepoprawna wartość ceny";
+                return;
+            }
+            if (!int.TryParse(IloscTextBox.Text, out int ilosc) || ilosc < 0)
+            {
+
+                WynikTextBlock.Text = "Niepoprawna wartość ilości";
+                return;
+            }
+            string nazwa = NazwaTextBox.Text;
+
+            p.Nazwa = nazwa;
+            p.Cena = cena;
+            p.Ilosc = ilosc;
+
+            WynikTextBlock.Text = $"Zapisano zmiany dla produktu: {p.Nazwa}";
+        }
+        
+
         private void UsunProdukt(object sender, RoutedEventArgs e)
         {
-            if (ListaProduktow.SelectedItem is Produkt wybranyProdukt) // SelectedItem: zaznaczony obiekt albo null
+            if (ListaProduktow.SelectedItem is Produkt wybranyProdukt)
             {
-                produkty.Remove(wybranyProdukt);
+                MessageBoxResult wynik =
+                    MessageBox.Show(
+                        $"Czy na pewno chcesz usunąć produkt: {wybranyProdukt.Nazwa}?",
+                        "Potwierdzenie",
+                        MessageBoxButton.YesNo,
+                        MessageBoxImage.Question);
+
+                if (wynik == MessageBoxResult.Yes)
+                {
+                    produkty.Remove(wybranyProdukt);
+                }
             }
             else
             {
